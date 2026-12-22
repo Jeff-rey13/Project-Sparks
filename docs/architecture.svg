@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+  <title>Sparks architecture</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4A5A63"/>
+    </marker>
+    <style>
+      .box{fill:#FAFBF9;stroke:#9AA7AE;stroke-width:1}
+      .llm{fill:#FBF3F7;stroke:#B0457E;stroke-width:1}
+      .h{font-weight:600;fill:#14212A}
+      .t{fill:#4A5A63;font-size:12px}
+      .ln{stroke:#4A5A63;stroke-width:1.2;fill:none;marker-end:url(#a)}
+      .grp{fill:none;stroke:#C9D2D6;stroke-dasharray:4 4}
+      .gl{fill:#7A8A93;font-size:11px;letter-spacing:.08em}
+    </style>
+  </defs>
+  <rect width="960" height="540" fill="#F2F4F1"/>
+
+  <!-- inputs -->
+  <rect class="grp" x="20" y="40" width="190" height="460"/>
+  <text class="gl" x="32" y="60">INPUTS</text>
+  <rect class="box" x="36" y="80" width="158" height="70"/>
+  <text class="h" x="48" y="104">Noon reports CSV</text>
+  <text class="t" x="48" y="124">upload or sample data</text>
+  <text class="t" x="48" y="140">(synthetic generator)</text>
+  <rect class="box" x="36" y="170" width="158" height="70"/>
+  <text class="h" x="48" y="194">Ship emails</text>
+  <text class="t" x="48" y="214">telex, key-value,</text>
+  <text class="t" x="48" y="230">narrative, table</text>
+  <rect class="box" x="36" y="260" width="158" height="70"/>
+  <text class="h" x="48" y="284">Knowledge docs</text>
+  <text class="t" x="48" y="304">charter-party clause,</text>
+  <text class="t" x="48" y="320">SOP, glossary</text>
+
+  <!-- API -->
+  <rect class="grp" x="240" y="40" width="460" height="460"/>
+  <text class="gl" x="252" y="60">FASTAPI SERVICE (PYTHON 3.12)</text>
+  <rect class="box" x="256" y="80" width="200" height="70"/>
+  <text class="h" x="268" y="104">Ingest + validation</text>
+  <text class="t" x="268" y="124">Pydantic models, 7 rules</text>
+  <text class="t" x="268" y="140">findings per report</text>
+  <rect class="box" x="256" y="170" width="200" height="80"/>
+  <text class="h" x="268" y="194">Analysis (code only)</text>
+  <text class="t" x="268" y="214">cube-law baseline, weather,</text>
+  <text class="t" x="268" y="230">fouling trend, cleaning,</text>
+  <text class="t" x="268" y="246">anomalies, CO2 / AER</text>
+  <rect class="box" x="256" y="270" width="200" height="60"/>
+  <text class="h" x="268" y="294">Tools (typed, SQL)</text>
+  <text class="t" x="268" y="314">exact figures for the LLM</text>
+  <rect class="box" x="256" y="350" width="200" height="60"/>
+  <text class="h" x="268" y="374">Evals + regression gate</text>
+  <text class="t" x="268" y="394">L1-L6 datasets, scorer</text>
+
+  <rect class="llm" x="480" y="80" width="204" height="250"/>
+  <text class="h" x="492" y="104">LLM jobs</text>
+  <text class="t" x="492" y="126">L1 email parser</text>
+  <text class="t" x="492" y="144">L2 remarks interpreter</text>
+  <text class="t" x="492" y="162">L3 query drafter</text>
+  <text class="t" x="492" y="180">L4 anomaly investigator</text>
+  <text class="t" x="492" y="198">L5 report writer</text>
+  <text class="t" x="492" y="216">L6 Ask (tools + RAG, SSE)</text>
+  <line x1="492" y1="232" x2="672" y2="232" stroke="#E3C3D5"/>
+  <text class="t" x="492" y="252">Grounding guard: every number</text>
+  <text class="t" x="492" y="268">must come from inputs/tools</text>
+  <text class="t" x="492" y="288">Source-span check (L1)</text>
+  <text class="t" x="492" y="306">Versioned YAML prompts, cache</text>
+
+  <rect class="box" x="480" y="350" width="204" height="60"/>
+  <text class="h" x="492" y="374">DuckDB (one file)</text>
+  <text class="t" x="492" y="394">reports, findings, cache, evals</text>
+
+  <!-- right -->
+  <rect class="grp" x="730" y="40" width="210" height="460"/>
+  <text class="gl" x="742" y="60">LOCAL MACHINE</text>
+  <rect class="llm" x="746" y="80" width="178" height="90"/>
+  <text class="h" x="758" y="104">Ollama (native)</text>
+  <text class="t" x="758" y="124">qwen3:4b-instruct</text>
+  <text class="t" x="758" y="140">nomic-embed-text</text>
+  <text class="t" x="758" y="156">nothing leaves the laptop</text>
+  <rect class="box" x="746" y="250" width="178" height="110"/>
+  <text class="h" x="758" y="274">Next.js web app</text>
+  <text class="t" x="758" y="294">Overview + Voyage Strip</text>
+  <text class="t" x="758" y="310">Inbox, Reports, Performance</text>
+  <text class="t" x="758" y="326">Emissions, Assistant</text>
+  <text class="t" x="758" y="342">Evals, Data, About</text>
+
+  <!-- arrows -->
+  <path class="ln" d="M194,115 H256"/>
+  <path class="ln" d="M194,205 C230,205 440,60 560,80"/>
+  <path class="ln" d="M194,295 C300,440 520,440 560,330"/>
+  <path class="ln" d="M356,150 V170"/>
+  <path class="ln" d="M456,300 H480"/>
+  <path class="ln" d="M684,125 H746"/>
+  <path class="ln" d="M582,330 V350"/>
+  <path class="ln" d="M456,210 C470,210 470,380 480,380"/>
+  <path class="ln" d="M746,305 H700 C690,305 690,380 684,380"/>
+  <text class="t" x="694" y="440">REST + SSE</text>
+  <text class="t" x="30" y="525">Code calculates every number; the LLM reads messy text and writes language around figures it is given.</text>
+</svg>

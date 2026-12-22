@@ -1,0 +1,95 @@
+{
+ "run_id": "20261222-112115-L5-qwen3_4b-instruct-v1",
+ "timestamp": "2026-12-22T11:21:15",
+ "job": "L5",
+ "model": "qwen3:4b-instruct",
+ "prompt_version": "v1",
+ "main_metric": "required_facts",
+ "target": 1.0,
+ "passed": true,
+ "duration_s": 68.6,
+ "limit": null,
+ "main_value": 1.0,
+ "summary": {
+  "required_facts": 1.0,
+  "grounding_violations": 0,
+  "length_ok": 0.4444,
+  "reports": 9
+ },
+ "per_category": {},
+ "failures": [],
+ "cases": [
+  {
+   "id": "L5-V01",
+   "facts": 4,
+   "facts_total": 4,
+   "violations": 0,
+   "words": 117,
+   "length_ok": false
+  },
+  {
+   "id": "L5-V02",
+   "facts": 4,
+   "facts_total": 4,
+   "violations": 0,
+   "words": 105,
+   "length_ok": false
+  },
+  {
+   "id": "L5-V03",
+   "facts": 4,
+   "facts_total": 4,
+   "violations": 0,
+   "words": 145,
+   "length_ok": true
+  },
+  {
+   "id": "L5-V04",
+   "facts": 4,
+   "facts_total": 4,
+   "violations": 0,
+   "words": 75,
+   "length_ok": false
+  },
+  {
+   "id": "L5-V05",
+   "facts": 4,
+   "facts_total": 4,
+   "violations": 0,
+   "words": 122,
+   "length_ok": true
+  },
+  {
+   "id": "L5-V06",
+   "facts": 4,
+   "facts_total": 4,
+   "violations": 0,
+   "words": 128,
+   "length_ok": true
+  },
+  {
+   "id": "L5-V07",
+   "facts": 4,
+   "facts_total": 4,
+   "violations": 0,
+   "words": 98,
+   "length_ok": false
+  },
+  {
+   "id": "L5-V08",
+   "facts": 4,
+   "facts_total": 4,
+   "violations": 0,
+   "words": 75,
+   "length_ok": false
+  },
+  {
+   "id": "L5-weekly",
+   "facts": 3,
+   "facts_total": 3,
+   "violations": 0,
+   "words": 110,
+   "length_ok": true
+  }
+ ]
+}

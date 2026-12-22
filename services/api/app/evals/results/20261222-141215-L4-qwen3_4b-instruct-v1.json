@@ -1,0 +1,237 @@
+{
+ "run_id": "20261222-141215-L4-qwen3_4b-instruct-v1",
+ "timestamp": "2026-12-22T14:12:15",
+ "job": "L4",
+ "model": "qwen3:4b-instruct",
+ "prompt_version": "v1",
+ "main_metric": "top1_accuracy",
+ "target": 0.75,
+ "passed": true,
+ "duration_s": 0.1,
+ "limit": null,
+ "main_value": 1.0,
+ "summary": {
+  "top1_accuracy": 1.0,
+  "grounding_violations": 2,
+  "days": 15,
+  "think": false
+ },
+ "per_category": {
+  "data_error": {
+   "accuracy": 1.0,
+   "n": 4
+  },
+  "engine_operational": {
+   "accuracy": 1.0,
+   "n": 2
+  },
+  "hull_fouling": {
+   "accuracy": 1.0,
+   "n": 5
+  },
+  "weather": {
+   "accuracy": 1.0,
+   "n": 4
+  }
+ },
+ "failures": [],
+ "cases": [
+  {
+   "id": "L4-77",
+   "expected": "engine_operational",
+   "got": "engine_operational",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings",
+    "neighbouring_days"
+   ],
+   "seconds": 22.6
+  },
+  {
+   "id": "L4-93",
+   "expected": "engine_operational",
+   "got": "engine_operational",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day"
+   ],
+   "seconds": 15.1
+  },
+  {
+   "id": "L4-41",
+   "expected": "weather",
+   "got": "weather",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day"
+   ],
+   "seconds": 14.0
+  },
+  {
+   "id": "L4-42",
+   "expected": "weather",
+   "got": "weather",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day"
+   ],
+   "seconds": 14.5
+  },
+  {
+   "id": "L4-43",
+   "expected": "weather",
+   "got": "weather",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings",
+    "neighbouring_days"
+   ],
+   "seconds": 22.6
+  },
+  {
+   "id": "L4-44",
+   "expected": "weather",
+   "got": "weather",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "neighbouring_days"
+   ],
+   "seconds": 20.2
+  },
+  {
+   "id": "L4-37",
+   "expected": "data_error",
+   "got": "data_error",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_findings",
+    "neighbouring_days"
+   ],
+   "seconds": 19.3
+  },
+  {
+   "id": "L4-49",
+   "expected": "data_error",
+   "got": "data_error",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings",
+    "neighbouring_days"
+   ],
+   "seconds": 26.0
+  },
+  {
+   "id": "L4-58",
+   "expected": "data_error",
+   "got": "data_error",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings"
+   ],
+   "seconds": 20.6
+  },
+  {
+   "id": "L4-67",
+   "expected": "data_error",
+   "got": "data_error",
+   "correct": true,
+   "violations": 2,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings"
+   ],
+   "seconds": 23.5
+  },
+  {
+   "id": "L4-76",
+   "expected": "hull_fouling",
+   "got": "hull_fouling",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings",
+    "neighbouring_days"
+   ],
+   "seconds": 22.7
+  },
+  {
+   "id": "L4-74",
+   "expected": "hull_fouling",
+   "got": "hull_fouling",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings",
+    "neighbouring_days"
+   ],
+   "seconds": 22.7
+  },
+  {
+   "id": "L4-30",
+   "expected": "hull_fouling",
+   "got": "hull_fouling",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings",
+    "neighbouring_days"
+   ],
+   "seconds": 23.2
+  },
+  {
+   "id": "L4-81",
+   "expected": "hull_fouling",
+   "got": "hull_fouling",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings",
+    "neighbouring_days"
+   ],
+   "seconds": 24.3
+  },
+  {
+   "id": "L4-73",
+   "expected": "hull_fouling",
+   "got": "hull_fouling",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings",
+    "neighbouring_days"
+   ],
+   "seconds": 23.1
+  }
+ ]
+}

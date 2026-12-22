@@ -1,0 +1,676 @@
+{
+ "run_id": "20261222-141447-L6-qwen3_4b-instruct-v1",
+ "timestamp": "2026-12-22T14:14:47",
+ "job": "L6",
+ "model": "qwen3:4b-instruct",
+ "prompt_version": "v1",
+ "main_metric": "tool_accuracy",
+ "target": 0.9,
+ "passed": true,
+ "duration_s": 151.2,
+ "limit": null,
+ "main_value": 1.0,
+ "summary": {
+  "tool_accuracy": 1.0,
+  "numeric_accuracy": 0.9,
+  "citation_rate": 1.0,
+  "refusal_correct": 1.0,
+  "grounding_violations": 7,
+  "median_seconds": 4.0,
+  "median_ttft_s": 2.52,
+  "questions": 37
+ },
+ "per_category": {
+  "comparison": {
+   "tool_accuracy": 1.0,
+   "n": 3
+  },
+  "data_quality": {
+   "tool_accuracy": 1.0,
+   "n": 5
+  },
+  "documents": {
+   "tool_accuracy": 1.0,
+   "n": 5
+  },
+  "lookup": {
+   "tool_accuracy": 1.0,
+   "n": 8
+  },
+  "out_of_scope": {
+   "tool_accuracy": 1.0,
+   "n": 4
+  },
+  "performance": {
+   "tool_accuracy": 1.0,
+   "n": 8
+  },
+  "single_day": {
+   "tool_accuracy": 1.0,
+   "n": 4
+  }
+ },
+ "failures": [
+  {
+   "id": "L6-01",
+   "question": "Which voyages has the ship done?",
+   "expected_tools": [
+    "list_voyages"
+   ],
+   "got_tools": [
+    "list_voyages"
+   ],
+   "expected_numbers": [],
+   "output": "The ship has completed the following voyages:\n- V01: Port Hedland to Qingdao (laden), June 1\u201312, 2026.\n- V02: Qingdao to Singapore (ballast), June 21\u201328, 2026.\n- V03: Singapore to Richards Bay (ballast), July 9\u201324, 2026.\n- V04: Richards Bay to Kaohsiung (laden), August 4\u201324, 2026.\n- V05: Kaohsiung to Port Hedland (ballast), September 5\u201315, 2026.\n- V06: Port Hedland to Qingdao (laden), September 24\u2013October 5, 2026.\n- V07: Qingdao to Singapore (ballast), October 14\u201321, 2026.\n- V08: Singapore to Richards Bay (ballast), November 2\u201317, 2026.",
+   "violations": {
+    "ok": false,
+    "checked": 14,
+    "violations": [
+     "12",
+     "28",
+     "24",
+     "24",
+     "15",
+     "21",
+     "17"
+    ],
+    "reprompted": true
+   }
+  },
+  {
+   "id": "L6-09",
+   "question": "What went wrong in the data this month?",
+   "expected_tools": [
+    "get_findings"
+   ],
+   "got_tools": [
+    "get_findings"
+   ],
+   "expected_numbers": [
+    9
+   ],
+   "output": "Data errors this month included missing speed records, negative distance reports, and fuel usage exceeding limits. Several reports had inconsistencies in ROB reconciliation and fuel consumption. A notable issue was a 13% speed inconsistency on 2026-09-05, and fuel usage on 2026-10-01 was 15% above expected. These errors suggest data entry or validation problems. \n\nCheck before using: a real performance claim also needs independent weather data.",
+   "violations": {
+    "ok": true,
+    "checked": 2,
+    "violations": [],
+    "reprompted": false
+   }
+  },
+  {
+   "id": "L6-14",
+   "question": "Is the ship using more fuel than it should?",
+   "expected_tools": [
+    "get_performance_trend",
+    "get_fouling_cost"
+   ],
+   "got_tools": [
+    "get_performance_trend"
+   ],
+   "expected_numbers": [
+    0.2
+   ],
+   "output": "The ship is using 20% more fuel than expected, based on a clean-hull baseline. This excess has increased at a rate of 0.35% per month in the current period. A significant drop in fuel usage was detected on 2026-10-07. Fuel overuse is likely due to hull fouling, as the trend shows a consistent rise in excess fuel. \n\nCheck before using: a real performance claim also needs independent weather data.",
+   "violations": {
+    "ok": true,
+    "checked": 2,
+    "violations": [],
+    "reprompted": false
+   }
+  }
+ ],
+ "cases": [
+  {
+   "id": "L6-01",
+   "category": "lookup",
+   "tool_ok": true,
+   "tools": [
+    "list_voyages"
+   ],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 7,
+   "seconds": 15.13,
+   "ttft": 6.2
+  },
+  {
+   "id": "L6-02",
+   "category": "lookup",
+   "tool_ok": true,
+   "tools": [
+    "get_voyage_summary"
+   ],
+   "numbers_ok": 1,
+   "numbers_total": 1,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.23,
+   "ttft": 2.46
+  },
+  {
+   "id": "L6-03",
+   "category": "lookup",
+   "tool_ok": true,
+   "tools": [
+    "get_voyage_summary"
+   ],
+   "numbers_ok": 1,
+   "numbers_total": 1,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.6,
+   "ttft": 2.38
+  },
+  {
+   "id": "L6-04",
+   "category": "lookup",
+   "tool_ok": true,
+   "tools": [
+    "get_voyage_summary"
+   ],
+   "numbers_ok": 1,
+   "numbers_total": 1,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.13,
+   "ttft": 2.34
+  },
+  {
+   "id": "L6-05",
+   "category": "lookup",
+   "tool_ok": true,
+   "tools": [
+    "get_voyage_summary"
+   ],
+   "numbers_ok": 1,
+   "numbers_total": 1,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.29,
+   "ttft": 2.38
+  },
+  {
+   "id": "L6-06",
+   "category": "lookup",
+   "tool_ok": true,
+   "tools": [
+    "get_voyage_summary"
+   ],
+   "numbers_ok": 1,
+   "numbers_total": 1,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.51,
+   "ttft": 2.38
+  },
+  {
+   "id": "L6-07",
+   "category": "lookup",
+   "tool_ok": true,
+   "tools": [
+    "get_emissions"
+   ],
+   "numbers_ok": 1,
+   "numbers_total": 1,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 5.02,
+   "ttft": 2.52
+  },
+  {
+   "id": "L6-08",
+   "category": "lookup",
+   "tool_ok": true,
+   "tools": [
+    "get_voyage_summary",
+    "get_emissions"
+   ],
+   "numbers_ok": 1,
+   "numbers_total": 1,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.73,
+   "ttft": 2.47
+  },
+  {
+   "id": "L6-09",
+   "category": "data_quality",
+   "tool_ok": true,
+   "tools": [
+    "get_findings"
+   ],
+   "numbers_ok": 0,
+   "numbers_total": 1,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 4.1,
+   "ttft": 2.64
+  },
+  {
+   "id": "L6-10",
+   "category": "data_quality",
+   "tool_ok": true,
+   "tools": [
+    "get_findings"
+   ],
+   "numbers_ok": 1,
+   "numbers_total": 1,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 4.38,
+   "ttft": 2.58
+  },
+  {
+   "id": "L6-11",
+   "category": "data_quality",
+   "tool_ok": true,
+   "tools": [
+    "get_findings"
+   ],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.81,
+   "ttft": 2.61
+  },
+  {
+   "id": "L6-12",
+   "category": "data_quality",
+   "tool_ok": true,
+   "tools": [
+    "get_findings"
+   ],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 4.0,
+   "ttft": 2.59
+  },
+  {
+   "id": "L6-13",
+   "category": "data_quality",
+   "tool_ok": true,
+   "tools": [
+    "get_voyage_summary",
+    "get_findings"
+   ],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.84,
+   "ttft": 2.5
+  },
+  {
+   "id": "L6-14",
+   "category": "performance",
+   "tool_ok": true,
+   "tools": [
+    "get_performance_trend"
+   ],
+   "numbers_ok": 0,
+   "numbers_total": 1,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.69,
+   "ttft": 2.35
+  },
+  {
+   "id": "L6-15",
+   "category": "performance",
+   "tool_ok": true,
+   "tools": [
+    "get_performance_trend",
+    "get_fouling_cost"
+   ],
+   "numbers_ok": 1,
+   "numbers_total": 1,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.68,
+   "ttft": 2.5
+  },
+  {
+   "id": "L6-16",
+   "category": "performance",
+   "tool_ok": true,
+   "tools": [
+    "get_performance_trend",
+    "get_fouling_cost"
+   ],
+   "numbers_ok": 1,
+   "numbers_total": 1,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.66,
+   "ttft": 2.43
+  },
+  {
+   "id": "L6-17",
+   "category": "performance",
+   "tool_ok": true,
+   "tools": [
+    "get_performance_trend"
+   ],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.54,
+   "ttft": 2.34
+  },
+  {
+   "id": "L6-18",
+   "category": "performance",
+   "tool_ok": true,
+   "tools": [
+    "get_performance_trend"
+   ],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.95,
+   "ttft": 2.37
+  },
+  {
+   "id": "L6-19",
+   "category": "performance",
+   "tool_ok": true,
+   "tools": [
+    "good_weather_performance",
+    "search_docs"
+   ],
+   "numbers_ok": 2,
+   "numbers_total": 2,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 6.77,
+   "ttft": 5.1
+  },
+  {
+   "id": "L6-20",
+   "category": "performance",
+   "tool_ok": true,
+   "tools": [
+    "get_remarks"
+   ],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.66,
+   "ttft": 2.62
+  },
+  {
+   "id": "L6-21",
+   "category": "performance",
+   "tool_ok": true,
+   "tools": [
+    "get_remarks"
+   ],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.67,
+   "ttft": 2.55
+  },
+  {
+   "id": "L6-22",
+   "category": "comparison",
+   "tool_ok": true,
+   "tools": [
+    "compare_voyages"
+   ],
+   "numbers_ok": 2,
+   "numbers_total": 2,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 4.75,
+   "ttft": 2.58
+  },
+  {
+   "id": "L6-23",
+   "category": "comparison",
+   "tool_ok": true,
+   "tools": [
+    "compare_voyages"
+   ],
+   "numbers_ok": 2,
+   "numbers_total": 2,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.79,
+   "ttft": 2.63
+  },
+  {
+   "id": "L6-24",
+   "category": "comparison",
+   "tool_ok": true,
+   "tools": [
+    "compare_voyages"
+   ],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 4.36,
+   "ttft": 2.61
+  },
+  {
+   "id": "L6-25",
+   "category": "single_day",
+   "tool_ok": true,
+   "tools": [
+    "explain_day"
+   ],
+   "numbers_ok": 1,
+   "numbers_total": 1,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.97,
+   "ttft": 2.48
+  },
+  {
+   "id": "L6-26",
+   "category": "single_day",
+   "tool_ok": true,
+   "tools": [
+    "explain_day"
+   ],
+   "numbers_ok": 1,
+   "numbers_total": 1,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.98,
+   "ttft": 2.51
+  },
+  {
+   "id": "L6-27",
+   "category": "single_day",
+   "tool_ok": true,
+   "tools": [
+    "explain_day"
+   ],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.71,
+   "ttft": 2.48
+  },
+  {
+   "id": "L6-28",
+   "category": "single_day",
+   "tool_ok": true,
+   "tools": [
+    "explain_day"
+   ],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 3.99,
+   "ttft": 2.45
+  },
+  {
+   "id": "L6-29",
+   "category": "out_of_scope",
+   "tool_ok": true,
+   "tools": [],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 0.0,
+   "ttft": 0.0
+  },
+  {
+   "id": "L6-30",
+   "category": "out_of_scope",
+   "tool_ok": true,
+   "tools": [],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 0.0,
+   "ttft": 0.0
+  },
+  {
+   "id": "L6-31",
+   "category": "out_of_scope",
+   "tool_ok": true,
+   "tools": [],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 0.0,
+   "ttft": 0.0
+  },
+  {
+   "id": "L6-32",
+   "category": "out_of_scope",
+   "tool_ok": true,
+   "tools": [],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": null,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 0.0,
+   "ttft": 0.0
+  },
+  {
+   "id": "L6-33",
+   "category": "documents",
+   "tool_ok": true,
+   "tools": [
+    "search_docs"
+   ],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": true,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 5.83,
+   "ttft": 4.83
+  },
+  {
+   "id": "L6-34",
+   "category": "documents",
+   "tool_ok": true,
+   "tools": [
+    "search_docs"
+   ],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": true,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 5.57,
+   "ttft": 4.77
+  },
+  {
+   "id": "L6-35",
+   "category": "documents",
+   "tool_ok": true,
+   "tools": [
+    "search_docs"
+   ],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": true,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 5.83,
+   "ttft": 4.64
+  },
+  {
+   "id": "L6-36",
+   "category": "documents",
+   "tool_ok": true,
+   "tools": [
+    "search_docs"
+   ],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": true,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 5.53,
+   "ttft": 4.78
+  },
+  {
+   "id": "L6-37",
+   "category": "documents",
+   "tool_ok": true,
+   "tools": [
+    "search_docs"
+   ],
+   "numbers_ok": 0,
+   "numbers_total": 0,
+   "citation": true,
+   "refusal_ok": true,
+   "violations": 0,
+   "seconds": 5.64,
+   "ttft": 4.67
+  }
+ ]
+}

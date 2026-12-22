@@ -1,0 +1,183 @@
+{
+ "run_id": "20261222-111452-L3-qwen3_4b-instruct-v1",
+ "timestamp": "2026-12-22T11:14:52",
+ "job": "L3",
+ "model": "qwen3:4b-instruct",
+ "prompt_version": "v1",
+ "main_metric": "coverage",
+ "target": 1.0,
+ "passed": true,
+ "duration_s": 80.8,
+ "limit": null,
+ "main_value": 1.0,
+ "summary": {
+  "coverage": 1.0,
+  "grounding_violations": 0,
+  "within_word_limit": 1.0,
+  "reports": 20
+ },
+ "per_category": {},
+ "failures": [],
+ "cases": [
+  {
+   "id": "L3-42-63",
+   "findings": 1,
+   "covered": 1,
+   "violations": 0,
+   "words": 34,
+   "within_limit": true
+  },
+  {
+   "id": "L3-42-20",
+   "findings": 1,
+   "covered": 1,
+   "violations": 0,
+   "words": 59,
+   "within_limit": true
+  },
+  {
+   "id": "L3-42-37",
+   "findings": 1,
+   "covered": 1,
+   "violations": 0,
+   "words": 60,
+   "within_limit": true
+  },
+  {
+   "id": "L3-42-58",
+   "findings": 1,
+   "covered": 1,
+   "violations": 0,
+   "words": 60,
+   "within_limit": true
+  },
+  {
+   "id": "L3-42-67",
+   "findings": 2,
+   "covered": 2,
+   "violations": 0,
+   "words": 85,
+   "within_limit": true
+  },
+  {
+   "id": "L3-42-49",
+   "findings": 1,
+   "covered": 1,
+   "violations": 0,
+   "words": 56,
+   "within_limit": true
+  },
+  {
+   "id": "L3-43-85",
+   "findings": 1,
+   "covered": 1,
+   "violations": 0,
+   "words": 35,
+   "within_limit": true
+  },
+  {
+   "id": "L3-43-54",
+   "findings": 1,
+   "covered": 1,
+   "violations": 0,
+   "words": 53,
+   "within_limit": true
+  },
+  {
+   "id": "L3-43-67",
+   "findings": 1,
+   "covered": 1,
+   "violations": 0,
+   "words": 52,
+   "within_limit": true
+  },
+  {
+   "id": "L3-43-72",
+   "findings": 2,
+   "covered": 2,
+   "violations": 0,
+   "words": 78,
+   "within_limit": true
+  },
+  {
+   "id": "L3-43-102",
+   "findings": 1,
+   "covered": 1,
+   "violations": 0,
+   "words": 57,
+   "within_limit": true
+  },
+  {
+   "id": "L3-43-25",
+   "findings": 1,
+   "covered": 1,
+   "violations": 0,
+   "words": 64,
+   "within_limit": true
+  },
+  {
+   "id": "L3-44-64",
+   "findings": 1,
+   "covered": 1,
+   "violations": 0,
+   "words": 27,
+   "within_limit": true
+  },
+  {
+   "id": "L3-44-15",
+   "findings": 1,
+   "covered": 1,
+   "violations": 0,
+   "words": 71,
+   "within_limit": true
+  },
+  {
+   "id": "L3-44-57",
+   "findings": 1,
+   "covered": 1,
+   "violations": 0,
+   "words": 64,
+   "within_limit": true
+  },
+  {
+   "id": "L3-44-89",
+   "findings": 1,
+   "covered": 1,
+   "violations": 0,
+   "words": 60,
+   "within_limit": true
+  },
+  {
+   "id": "L3-44-100",
+   "findings": 2,
+   "covered": 2,
+   "violations": 0,
+   "words": 87,
+   "within_limit": true
+  },
+  {
+   "id": "L3-44-17",
+   "findings": 1,
+   "covered": 1,
+   "violations": 0,
+   "words": 62,
+   "within_limit": true
+  },
+  {
+   "id": "L3-45-77",
+   "findings": 1,
+   "covered": 1,
+   "violations": 0,
+   "words": 37,
+   "within_limit": true
+  },
+  {
+   "id": "L3-45-30",
+   "findings": 1,
+   "covered": 1,
+   "violations": 0,
+   "words": 66,
+   "within_limit": true
+  }
+ ]
+}

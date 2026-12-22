@@ -1,0 +1,1121 @@
+{
+ "run_id": "20261222-111331-L2-qwen3_4b-instruct-v1",
+ "timestamp": "2026-12-22T11:13:31",
+ "job": "L2",
+ "model": "qwen3:4b-instruct",
+ "prompt_version": "v1",
+ "main_metric": "macro_f1",
+ "target": 0.85,
+ "passed": true,
+ "duration_s": 49.6,
+ "limit": null,
+ "main_value": 0.956,
+ "summary": {
+  "macro_f1": 0.956,
+  "exact_match": 0.96,
+  "hours_within_1h": 0.7941,
+  "remarks": 100
+ },
+ "per_category": {
+  "weather": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "support": 25
+  },
+  "engine": {
+   "precision": 0.625,
+   "recall": 1.0,
+   "f1": 0.769,
+   "support": 5
+  },
+  "drifting": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "support": 8
+  },
+  "slow_steaming": {
+   "precision": 1.0,
+   "recall": 0.938,
+   "f1": 0.968,
+   "support": 16
+  },
+  "passage": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "support": 21
+  },
+  "none": {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "support": 30
+  }
+ },
+ "failures": [
+  {
+   "id": "L2-42-79",
+   "input": "Wx deteriorated overnight, SW wind BF6. Vsl labouring, reduced RPM.",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather",
+    "engine"
+   ],
+   "reason": "Bad weather with strong southwest wind caused the ship to labour and reduce engine RPM."
+  },
+  {
+   "id": "L2-42-92",
+   "input": "Wx deteriorated overnight, NE wind BF6. Vsl labouring, reduced RPM.",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather",
+    "engine"
+   ],
+   "reason": "Bad weather and strong NE wind caused the ship to labour, leading to reduced engine RPM."
+  },
+  {
+   "id": "L2-43-45",
+   "input": "Wx deteriorated overnight, S wind BF8. Vsl labouring, reduced RPM.",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather",
+    "engine"
+   ],
+   "reason": "Bad weather with strong south wind caused the ship to labour and reduce engine RPM."
+  },
+  {
+   "id": "L2-43-59",
+   "input": "Eco-speed maintained per voyage instructions. Navigating Lombok Strait, dense traffic, speed adjusted 0000-0000.",
+   "expected": [
+    "slow_steaming",
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "reason": "Speed was adjusted while navigating the Lombok Strait due to dense traffic."
+  }
+ ],
+ "cases": [
+  {
+   "id": "L2-42-1",
+   "expected": [
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-8",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-11",
+   "expected": [
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-12",
+   "expected": [
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-13",
+   "expected": [
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-19",
+   "expected": [
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-29",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-32",
+   "expected": [
+    "drifting"
+   ],
+   "got": [
+    "drifting"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-33",
+   "expected": [
+    "drifting"
+   ],
+   "got": [
+    "drifting"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-34",
+   "expected": [
+    "drifting"
+   ],
+   "got": [
+    "drifting"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-36",
+   "expected": [
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-41",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-42",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-43",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-44",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-50",
+   "expected": [
+    "drifting"
+   ],
+   "got": [
+    "drifting"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-57",
+   "expected": [
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-58",
+   "expected": [
+    "slow_steaming",
+    "passage"
+   ],
+   "got": [
+    "slow_steaming",
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-59",
+   "expected": [
+    "slow_steaming"
+   ],
+   "got": [
+    "slow_steaming"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-60",
+   "expected": [
+    "slow_steaming"
+   ],
+   "got": [
+    "slow_steaming"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-61",
+   "expected": [
+    "slow_steaming"
+   ],
+   "got": [
+    "slow_steaming"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-62",
+   "expected": [
+    "slow_steaming"
+   ],
+   "got": [
+    "slow_steaming"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-64",
+   "expected": [
+    "slow_steaming"
+   ],
+   "got": [
+    "slow_steaming"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-65",
+   "expected": [
+    "slow_steaming"
+   ],
+   "got": [
+    "slow_steaming"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-66",
+   "expected": [
+    "slow_steaming",
+    "drifting"
+   ],
+   "got": [
+    "slow_steaming",
+    "drifting"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-67",
+   "expected": [
+    "slow_steaming"
+   ],
+   "got": [
+    "slow_steaming"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-68",
+   "expected": [
+    "slow_steaming",
+    "passage"
+   ],
+   "got": [
+    "passage",
+    "slow_steaming"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-69",
+   "expected": [
+    "slow_steaming"
+   ],
+   "got": [
+    "slow_steaming"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-70",
+   "expected": [
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-75",
+   "expected": [
+    "drifting"
+   ],
+   "got": [
+    "drifting"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-77",
+   "expected": [
+    "engine"
+   ],
+   "got": [
+    "engine"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-78",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-79",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather",
+    "engine"
+   ],
+   "exact": false
+  },
+  {
+   "id": "L2-42-80",
+   "expected": [
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-83",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-85",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-86",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-87",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-89",
+   "expected": [
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-90",
+   "expected": [
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-92",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather",
+    "engine"
+   ],
+   "exact": false
+  },
+  {
+   "id": "L2-42-93",
+   "expected": [
+    "weather",
+    "engine"
+   ],
+   "got": [
+    "weather",
+    "engine"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-94",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-95",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-103",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-104",
+   "expected": [
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-105",
+   "expected": [
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-1",
+   "expected": [
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-7",
+   "expected": [
+    "engine"
+   ],
+   "got": [
+    "engine"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-8",
+   "expected": [
+    "engine"
+   ],
+   "got": [
+    "engine"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-13",
+   "expected": [
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-16",
+   "expected": [
+    "engine"
+   ],
+   "got": [
+    "engine"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-20",
+   "expected": [
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-23",
+   "expected": [
+    "drifting"
+   ],
+   "got": [
+    "drifting"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-29",
+   "expected": [
+    "drifting"
+   ],
+   "got": [
+    "drifting"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-41",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-43",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-44",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-45",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather",
+    "engine"
+   ],
+   "exact": false
+  },
+  {
+   "id": "L2-43-46",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-48",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-49",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-50",
+   "expected": [
+    "weather"
+   ],
+   "got": [
+    "weather"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-57",
+   "expected": [
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-58",
+   "expected": [
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-59",
+   "expected": [
+    "slow_steaming",
+    "passage"
+   ],
+   "got": [
+    "passage"
+   ],
+   "exact": false
+  },
+  {
+   "id": "L2-43-60",
+   "expected": [
+    "slow_steaming"
+   ],
+   "got": [
+    "slow_steaming"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-61",
+   "expected": [
+    "slow_steaming"
+   ],
+   "got": [
+    "slow_steaming"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-62",
+   "expected": [
+    "slow_steaming"
+   ],
+   "got": [
+    "slow_steaming"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-43-63",
+   "expected": [
+    "slow_steaming"
+   ],
+   "got": [
+    "slow_steaming"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-2",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-3",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-4",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-5",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-6",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-7",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-9",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-10",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-14",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-15",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-16",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-17",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-18",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-20",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-21",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-22",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-23",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-24",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-25",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-26",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-27",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-28",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-30",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-31",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-35",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-37",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-38",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-39",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-40",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  },
+  {
+   "id": "L2-42-45",
+   "expected": [
+    "none"
+   ],
+   "got": [
+    "none"
+   ],
+   "exact": true
+  }
+ ]
+}

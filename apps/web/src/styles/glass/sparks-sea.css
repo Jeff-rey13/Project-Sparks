@@ -1,0 +1,112 @@
+/* ========================================
+   SPARKS SEA THEME (for shadcn-glass-ui)
+   Written by Sparks following the library's Theme Creation Guide: only the
+   documented semantic, glass, background and orb tokens are overridden, so every
+   glass component keeps the library's own structure and effects.
+
+   [data-theme='glass']  dark mode: deep-teal water, dense teal frosted panels
+   [data-theme='light']  light mode: misted aqua, dense white-frosted panels
+   Panels are more opaque than the library defaults on purpose: data legibility first.
+   Status colours (success / warning / error / info) keep the library defaults.
+   ======================================== */
+
+[data-theme='glass'] {
+  /* heavier frost than the library default so figures stay sharp over the moving background */
+  --blur: 28px;
+
+  --semantic-primary: oklch(78% 0.13 182);
+  --semantic-primary-hover: oklch(84% 0.12 182);
+  --semantic-primary-muted: oklch(78% 0.13 182 / 0.3);
+  --semantic-primary-subtle: oklch(78% 0.13 182 / 0.18);
+  --semantic-primary-text: oklch(86% 0.11 182);
+
+  --semantic-secondary: oklch(72% 0.11 210);
+  --semantic-secondary-muted: oklch(72% 0.11 210 / 0.2);
+
+  --semantic-surface: oklch(34% 0.05 190 / 0.62);
+  --semantic-surface-muted: oklch(34% 0.05 190 / 0.45);
+  --semantic-surface-elevated: oklch(38% 0.05 188 / 0.72);
+  --semantic-surface-overlay: oklch(30% 0.05 192 / 0.8);
+  --semantic-surface-strong: oklch(30% 0.05 192 / 0.86);
+
+  --semantic-border: oklch(92% 0.06 180 / 0.18);
+  --semantic-border-muted: oklch(92% 0.06 180 / 0.1);
+  --semantic-border-strong: oklch(92% 0.06 180 / 0.28);
+  --semantic-border-subtle: oklch(92% 0.06 180 / 0.06);
+
+  --semantic-text: oklch(96% 0.02 180 / 0.94);
+  --semantic-text-muted: oklch(90% 0.03 180 / 0.68);
+  --semantic-text-subtle: oklch(90% 0.03 180 / 0.56);
+  --semantic-text-disabled: oklch(90% 0.03 180 / 0.32);
+  --semantic-text-inverse: oklch(20% 0.04 195);
+
+  --semantic-glass-bg: oklch(34% 0.05 190 / 0.62);
+  --semantic-glass-bg-subtle: oklch(34% 0.05 190 / 0.45);
+  --semantic-glass-bg-medium: oklch(34% 0.05 190 / 0.68);
+  --semantic-glass-bg-strong: oklch(28% 0.05 192 / 0.86);
+
+  --bg-from: oklch(20% 0.04 205);
+  --bg-via: oklch(33% 0.07 185);
+  --bg-to: oklch(18% 0.04 210);
+
+  --orb-1: oklch(70% 0.14 180 / 0.38);
+  --orb-2: oklch(62% 0.12 212 / 0.32);
+  --orb-3: oklch(78% 0.12 165 / 0.24);
+  --orb-4: oklch(70% 0.1 195 / 0.28);
+  --orb-5: oklch(80% 0.1 180 / 0.12);
+
+  /* glows the library hardcodes in purple */
+  --glow-primary: 0 0 30px oklch(78% 0.13 182 / 0.45);
+  --modal-glow: 0 25px 80px oklch(70% 0.14 180 / 0.3), inset 0 1px 0 oklch(100% 0 0 / 0.15);
+  --modal-glow-effect: radial-gradient(ellipse at top, oklch(78% 0.13 182 / 0.14) 0%, transparent 50%);
+}
+
+[data-theme='light'] {
+  /* heavier frost than the library default so figures stay sharp over the moving background */
+  --blur: 28px;
+
+  --semantic-primary: oklch(52% 0.1 190);
+  --semantic-primary-hover: oklch(46% 0.1 190);
+  --semantic-primary-muted: oklch(52% 0.1 190 / 0.25);
+  --semantic-primary-subtle: oklch(52% 0.1 190 / 0.14);
+  --semantic-primary-text: oklch(44% 0.09 192);
+
+  --semantic-secondary: oklch(55% 0.09 215);
+  --semantic-secondary-muted: oklch(55% 0.09 215 / 0.2);
+
+  --semantic-surface: oklch(98% 0.02 180 / 0.66);
+  --semantic-surface-muted: oklch(98% 0.02 180 / 0.5);
+  --semantic-surface-elevated: oklch(99% 0.01 180 / 0.85);
+  --semantic-surface-overlay: oklch(98% 0.015 180 / 0.82);
+  --semantic-surface-strong: oklch(99% 0.01 180 / 0.85);
+  --semantic-surface-medium: oklch(98% 0.02 180 / 0.66);
+  --semantic-surface-intense: oklch(99% 0.01 180 / 0.84);
+
+  --semantic-border: oklch(100% 0 0 / 0.6);
+  --semantic-border-muted: oklch(40% 0.05 195 / 0.12);
+  --semantic-border-strong: oklch(100% 0 0 / 0.8);
+  --semantic-border-subtle: oklch(100% 0 0 / 0.3);
+
+  --semantic-text: oklch(27% 0.04 200);
+  --semantic-text-muted: oklch(44% 0.04 195);
+  --semantic-text-subtle: oklch(48% 0.035 195);
+  --semantic-text-disabled: oklch(65% 0.03 195);
+  --semantic-text-inverse: oklch(99% 0.005 180);
+
+  --semantic-glass-bg: oklch(98% 0.02 180 / 0.66);
+  --semantic-glass-bg-subtle: oklch(98% 0.02 180 / 0.5);
+  --semantic-glass-bg-medium: oklch(98% 0.02 180 / 0.72);
+  --semantic-glass-bg-strong: oklch(99% 0.01 180 / 0.88);
+
+  --bg-from: oklch(88% 0.05 188);
+  --bg-via: oklch(80% 0.07 182);
+  --bg-to: oklch(90% 0.04 205);
+
+  --orb-1: oklch(72% 0.12 180 / 0.45);
+  --orb-2: oklch(78% 0.09 208 / 0.4);
+  --orb-3: oklch(86% 0.08 165 / 0.4);
+  --orb-4: oklch(64% 0.1 192 / 0.3);
+  --orb-5: transparent;
+
+  --glow-primary: 0 0 20px oklch(52% 0.1 190 / 0.3);
+}

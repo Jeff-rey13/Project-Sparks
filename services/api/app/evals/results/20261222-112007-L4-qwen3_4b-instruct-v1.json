@@ -1,0 +1,435 @@
+{
+ "run_id": "20261222-112007-L4-qwen3_4b-instruct-v1",
+ "timestamp": "2026-12-22T11:20:07",
+ "job": "L4",
+ "model": "qwen3:4b-instruct",
+ "prompt_version": "v1",
+ "main_metric": "top1_accuracy",
+ "target": 0.75,
+ "passed": false,
+ "duration_s": 314.5,
+ "limit": null,
+ "main_value": 0.7333,
+ "summary": {
+  "top1_accuracy": 0.7333,
+  "grounding_violations": 2,
+  "days": 15,
+  "think": false
+ },
+ "per_category": {
+  "data_error": {
+   "accuracy": 0.75,
+   "n": 4
+  },
+  "engine_operational": {
+   "accuracy": 1.0,
+   "n": 2
+  },
+  "hull_fouling": {
+   "accuracy": 0.4,
+   "n": 5
+  },
+  "weather": {
+   "accuracy": 1.0,
+   "n": 4
+  }
+ },
+ "failures": [
+  {
+   "id": "L4-67",
+   "date": "2026-09-13",
+   "expected": "data_error",
+   "got": "engine_operational",
+   "verdict": {
+    "causes": [
+     {
+      "cause": "engine_operational",
+      "label": "Engine or operational",
+      "evidence": [
+       "ME fuel 143.0 t in 24.0 h is 143.0 t/day, above the 60 t/day range limit. Possible decimal slip.",
+       "V-002 rule severity is error, indicating a data_error likely due to decimal slip.",
+       "The fuel consumption is unusually high at 143.0 t/day, exceeding the expected 60 t/day limit."
+      ]
+     },
+     {
+      "cause": "weather",
+      "label": "Weather",
+      "evidence": [
+       "Beaufort: 1",
+       "Wave height: 0.2 m",
+       "No evidence of Beaufort 6 or more points"
+      ]
+     },
+     {
+      "cause": "hull_fouling",
+      "label": "Hull fouling",
+      "evidence": [
+       "No evidence of weather extremes (Beaufort 6+ or high swell)",
+       "No mention of hull fouling or abnormal drag",
+       "All remarks point to slow steaming, not environmental or mechanical degradation"
+      ]
+     },
+     {
+      "cause": "data_error",
+      "label": "Data error",
+      "evidence": [
+       "V-002 rule severity is error, indicating a data_error likely due to decimal slip.",
+       "ME fuel 143.0 t in 24.0 h is 143.0 t/day, above the 60 t/day range limit. Possible decimal slip.",
+       "ROB 467.4 t doesn't reconcile: yesterday 484.0 t \u2212 ME 143.0 t \u2212 AE 2.3 t + bunkers 0.0 t = 338.7 t (+128.7 t difference)."
+      ]
+     }
+    ],
+    "top_cause": "engine_operational",
+    "confidence": "high",
+    "confidence_reason": "The evidence consistently points to slow steaming as the operational cause, with multiple days of remarks confirming charterer instructions. The fuel consumption anomaly is directly tied to slow steaming and a potential decimal slip, and no weather or hull issues are indicated. The data error is exp",
+    "action": "Ask the ship for details of the engine work"
+   }
+  },
+  {
+   "id": "L4-74",
+   "date": "2026-09-28",
+   "expected": "hull_fouling",
+   "got": "engine_operational",
+   "verdict": {
+    "causes": [
+     {
+      "cause": "engine_operational",
+      "label": "Engine or operational",
+      "evidence": [
+       "excess_pct: 3.7",
+       "beaufort: 3",
+       "me_fuel_t: 24.4"
+      ]
+     },
+     {
+      "cause": "weather",
+      "label": "Weather",
+      "evidence": [
+       "beaufort: 3",
+       "wave_height_m: 1.0"
+      ]
+     },
+     {
+      "cause": "data_error",
+      "label": "Data error",
+      "evidence": [
+       "findings: []",
+       "total: 0",
+       "by_rule: {}"
+      ]
+     },
+     {
+      "cause": "hull_fouling",
+      "label": "Hull fouling",
+      "evidence": [
+       "remark: \"All well onboard.\"",
+       "status: ok"
+      ]
+     }
+    ],
+    "top_cause": "engine_operational",
+    "confidence": "high",
+    "confidence_reason": "The fuel excess trend (3.7% on 2026-09-28) is consistent across multiple days, and engine-related remarks on neighboring days indicate operational derating and laboring, which directly point to engine performance issues. No data errors or hull fouling signs were found, and weather conditions were mo",
+    "action": "Ask the ship for details of the engine work"
+   }
+  },
+  {
+   "id": "L4-30",
+   "date": "2026-07-18",
+   "expected": "hull_fouling",
+   "got": "weather",
+   "verdict": {
+    "causes": [
+     {
+      "cause": "weather",
+      "label": "Weather",
+      "evidence": [
+       "beaufort: 6",
+       "excess_pct: 2.3",
+       "excess_pct: 5.5"
+      ]
+     },
+     {
+      "cause": "data_error",
+      "label": "Data error",
+      "evidence": [
+       "findings: total: 0",
+       "remark_labels: none",
+       "remark: Vsl proceeding normally."
+      ]
+     },
+     {
+      "cause": "engine_operational",
+      "label": "Engine or operational",
+      "evidence": [
+       "remark_labels: none",
+       "get_remarks: No matching remarks."
+      ]
+     },
+     {
+      "cause": "hull_fouling",
+      "label": "Hull fouling",
+      "evidence": [
+       "findings: total: 0",
+       "excess_pct: 5.5",
+       "local_trend_excess_pct: 2.3"
+      ]
+     }
+    ],
+    "top_cause": "weather",
+    "confidence": "medium",
+    "confidence_reason": "The excess fuel consumption on 2026-07-18 (5.5%) is higher than the previous day (2.3%) and drops the next day (0.6%), suggesting a transient spike. Beaufort 6 on 2026-07-17 may have contributed, but no engine or data errors were found. The anomaly appears isolated, and no systematic trend or operat",
+    "action": "Monitor the next few days"
+   }
+  },
+  {
+   "id": "L4-81",
+   "date": "2026-10-05",
+   "expected": "hull_fouling",
+   "got": "weather",
+   "verdict": {
+    "causes": [
+     {
+      "cause": "weather",
+      "label": "Weather",
+      "evidence": [
+       "beaufort: 4",
+       "beaufort: 6 on 2026-10-03",
+       "beaufort: 3 on 2026-10-04"
+      ]
+     },
+     {
+      "cause": "engine_operational",
+      "label": "Engine or operational",
+      "evidence": [
+       "engine derated 0400 to 0700 for No.5 exhaust valve inspection and repair",
+       "Wx deteriorated overnight, SW wind BF6. Vsl labouring, reduced RPM",
+       "hours: 3.0 on 2026-10-01"
+      ]
+     },
+     {
+      "cause": "hull_fouling",
+      "label": "Hull fouling",
+      "evidence": [
+       "findings: []",
+       "no data errors",
+       "no anomalies"
+      ]
+     },
+     {
+      "cause": "data_error",
+      "label": "Data error",
+      "evidence": [
+       "findings: []",
+       "flagged_as_anomaly: false",
+       "excess_pct: 3.0"
+      ]
+     }
+    ],
+    "top_cause": "weather",
+    "confidence": "high",
+    "confidence_reason": "The excess fuel consumption on 2026-10-05 (3.0%) is consistent with a recovery from previous weather and engine-related strain, and no data errors or anomalies were found. The pattern of excess consumption in neighbouring days (6.3% to 6.9%) aligns with Beaufort 6 and 3, and engine derating, confirm",
+    "action": "Monitor the next few days"
+   }
+  }
+ ],
+ "cases": [
+  {
+   "id": "L4-77",
+   "expected": "engine_operational",
+   "got": "engine_operational",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings",
+    "neighbouring_days"
+   ],
+   "seconds": 22.6
+  },
+  {
+   "id": "L4-93",
+   "expected": "engine_operational",
+   "got": "engine_operational",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day"
+   ],
+   "seconds": 15.1
+  },
+  {
+   "id": "L4-41",
+   "expected": "weather",
+   "got": "weather",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day"
+   ],
+   "seconds": 14.0
+  },
+  {
+   "id": "L4-42",
+   "expected": "weather",
+   "got": "weather",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day"
+   ],
+   "seconds": 14.5
+  },
+  {
+   "id": "L4-43",
+   "expected": "weather",
+   "got": "weather",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings",
+    "neighbouring_days"
+   ],
+   "seconds": 22.6
+  },
+  {
+   "id": "L4-44",
+   "expected": "weather",
+   "got": "weather",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "neighbouring_days"
+   ],
+   "seconds": 20.2
+  },
+  {
+   "id": "L4-37",
+   "expected": "data_error",
+   "got": "data_error",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_findings",
+    "neighbouring_days"
+   ],
+   "seconds": 19.3
+  },
+  {
+   "id": "L4-49",
+   "expected": "data_error",
+   "got": "data_error",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings",
+    "neighbouring_days"
+   ],
+   "seconds": 26.0
+  },
+  {
+   "id": "L4-58",
+   "expected": "data_error",
+   "got": "data_error",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings"
+   ],
+   "seconds": 20.6
+  },
+  {
+   "id": "L4-67",
+   "expected": "data_error",
+   "got": "engine_operational",
+   "correct": false,
+   "violations": 2,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings"
+   ],
+   "seconds": 23.5
+  },
+  {
+   "id": "L4-76",
+   "expected": "hull_fouling",
+   "got": "hull_fouling",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings",
+    "neighbouring_days"
+   ],
+   "seconds": 22.7
+  },
+  {
+   "id": "L4-74",
+   "expected": "hull_fouling",
+   "got": "engine_operational",
+   "correct": false,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings",
+    "neighbouring_days"
+   ],
+   "seconds": 22.7
+  },
+  {
+   "id": "L4-30",
+   "expected": "hull_fouling",
+   "got": "weather",
+   "correct": false,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings",
+    "neighbouring_days"
+   ],
+   "seconds": 23.2
+  },
+  {
+   "id": "L4-81",
+   "expected": "hull_fouling",
+   "got": "weather",
+   "correct": false,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings",
+    "neighbouring_days"
+   ],
+   "seconds": 24.3
+  },
+  {
+   "id": "L4-73",
+   "expected": "hull_fouling",
+   "got": "hull_fouling",
+   "correct": true,
+   "violations": 0,
+   "tools": [
+    "explain_day",
+    "get_remarks",
+    "get_findings",
+    "neighbouring_days"
+   ],
+   "seconds": 23.1
+  }
+ ]
+}

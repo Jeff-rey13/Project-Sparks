@@ -1,0 +1,96 @@
+﻿# NoonGuard synthetic data generator configuration.
+# Every constant used to produce the hidden ground truth lives here.
+# See docs/ASSUMPTIONS.md for the reasoning behind each value.
+
+seed: 42
+days: 180
+start_date: "2026-06-01"   # day 0; the ship leaves drydock on this date
+
+ship_file: ship.json
+
+fuel_model:
+  # base_fuel_t_per_day = k * speed_kn^3 * (1 + laden_factor)
+  k: 0.0095                 # gives ~30 t/day at 14 kn laden
+  laden_factor: 0.15        # laden adds 15% resistance vs ballast
+  weather_coeff: 0.02       # weather_penalty = 0.02 * max(0, bf - 3)^1.5
+  weather_exp: 1.5
+  fouling_rate_per_day: 0.00045   # ~1.35 %/month, ~8% after 180 days
+  fouling_initial: 0.0            # fresh out of drydock
+  fouling_after_cleaning: 0.01    # hull cleaning resets fouling to ~1%
+  noise_sd: 0.02            # multiplicative N(1, 0.02)
+
+auxiliary:
+  ae_fuel_sea_t: [1.8, 2.5]       # uniform range, t/day at sea
+  sfoc_g_per_kwh: 175             # main-engine specific fuel oil consumption
+  mcr_rpm: 105
+
+speeds:
+  laden_kn: [12.6, 13.6]          # ordered speed per voyage, uniform range
+  ballast_kn: [13.2, 14.2]
+  slow_steaming_kn: [10.5, 11.5]
+
+drafts:
+  laden_m: 12.8
+  ballast_m: 7.4
+  sd_m: 0.15
+
+port_stay_days: [8, 12]           # uniform integer range, no noon report in port
+timezone_change_prob: 0.08        # chance a sea day has 23 or 25 steaming hours
+
+rob:
+  initial_t: 1300
+  bunker_threshold_t: 550         # bunker at the next port when ROB falls below this
+  bunker_qty_t: 900
+
+events:
+  hull_cleaning_day: 120          # cleaning happens at the port call nearest this day
+  storm_start_day: 68             # storm hits the first sea day on/after this
+  storm_days: 4
+  storm_beaufort: [7, 8]
+
+weather:
+  beaufort_mean: 3.6              # AR(1) random walk around this mean
+  beaufort_ar: 0.7
+  beaufort_sd: 1.0
+
+causes:                           # chance per sea day (outside the storm)
+  engine_prob: 0.035
+  engine_hours: [2, 6]
+  engine_fuel_penalty: [0.10, 0.18]   # extra fuel from running inefficiently
+  drifting_prob: 0.025
+  drifting_hours: [4, 14]
+  passage_prob_near_port: 0.5     # first/last sea day of a passage
+  passage_hours: [2, 5]
+  slow_steaming_voyage: V05       # charterers order slow steaming on this voyage
+
+errors:
+  rate: 0.06                     # ~5% of rows get one injected error
+  types: [E-DEC, E-SPD, E-MISS, E-NEG, E-DUP, E-ROB]
+
+fuel_price_usd_per_t: 600         # ASSUMPTION, used for cost of fouling
+
+voyages:                          # sailed in order until `days` is reached
+  - {from: Port Hedland, to: Qingdao, condition: laden, cargo_t: 55000}
+  - {from: Qingdao, to: Singapore, condition: ballast, cargo_t: 0}
+  - {from: Singapore, to: Richards Bay, condition: ballast, cargo_t: 0}
+  - {from: Richards Bay, to: Kaohsiung, condition: laden, cargo_t: 54500}
+  - {from: Kaohsiung, to: Port Hedland, condition: ballast, cargo_t: 0}
+  - {from: Port Hedland, to: Qingdao, condition: laden, cargo_t: 55500}
+  - {from: Qingdao, to: Singapore, condition: ballast, cargo_t: 0}
+  - {from: Singapore, to: Richards Bay, condition: ballast, cargo_t: 0}
+
+ports:                            # lat, lon
+  Singapore: [1.26, 103.82]
+  Port Hedland: [-20.31, 118.58]
+  Qingdao: [36.07, 120.38]
+  Richards Bay: [-28.80, 32.07]
+  Kaohsiung: [22.61, 120.27]
+
+waypoints:                        # intermediate points so tracks stay at sea
+  "Singapore|Port Hedland": [[-1.0, 107.0], [-8.6, 115.8], [-14.0, 117.0]]
+  "Port Hedland|Qingdao": [[-14.0, 117.0], [-8.6, 115.8], [-3.0, 118.5], [5.0, 120.0], [19.0, 121.5], [30.0, 124.0]]
+  "Qingdao|Singapore": [[30.0, 124.0], [19.0, 118.0], [10.0, 111.0], [3.0, 105.5]]
+  "Singapore|Richards Bay": [[5.9, 95.0], [-5.0, 80.0], [-20.0, 55.0], [-27.0, 40.0]]
+  "Richards Bay|Kaohsiung": [[-27.0, 40.0], [-20.0, 55.0], [-5.0, 80.0], [5.9, 95.0], [3.0, 105.5], [10.0, 111.0], [19.0, 118.0]]
+  "Kaohsiung|Port Hedland": [[19.0, 121.5], [5.0, 120.0], [-3.0, 118.5], [-8.6, 115.8], [-14.0, 117.0]]
+  "Port Hedland|Singapore": [[-14.0, 117.0], [-8.6, 115.8], [-1.0, 107.0]]

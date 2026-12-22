@@ -1,0 +1,10 @@
+{
+  "name": "MV Straits Pioneer",
+  "fictional": true,
+  "type": "Supramax bulk carrier",
+  "deadweight_t": 58000,
+  "design_speed_kn": 14.0,
+  "main_engine": "2-stroke slow speed",
+  "mcr_kw": 9500,
+  "fuel_type": "VLSFO"
+}

@@ -452,3 +452,13 @@ def _register_llm_routes() -> None:
 
 
 _register_llm_routes()
+
+
+def _register_realdata_routes() -> None:
+    from app.realdata.routes import router, sea_router
+
+    app.include_router(router)
+    app.include_router(sea_router)
+
+
+_register_realdata_routes()

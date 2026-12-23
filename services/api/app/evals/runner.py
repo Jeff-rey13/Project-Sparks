@@ -1,4 +1,4 @@
-"""Eval runner: `python -m app.evals.runner --job all|L1|...|L6 [--model M] [--prompt vN] [--limit N]`.
+"""Eval runner: `python -m app.evals.runner --job all|L1|...|L7 [--model M] [--prompt vN] [--limit N]`.
 
 Writes evals/results/<timestamp>_<job>.json, a row in eval_runs, prints a Markdown
 summary, and applies the regression gate (main metric may not drop more than 5
@@ -26,7 +26,7 @@ from app.llm.providers import ollama
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results"
 BASELINE = HERE / "baseline.json"
-JOBS = ["L1", "L2", "L3", "L4", "L5", "L6"]
+JOBS = ["L1", "L2", "L3", "L4", "L5", "L6", "L7"]
 MAIN = {
     "L1": "numeric_accuracy",
     "L2": "macro_f1",
@@ -34,8 +34,9 @@ MAIN = {
     "L4": "top1_accuracy",
     "L5": "required_facts",
     "L6": "tool_accuracy",
+    "L7": "memo_checks_passed",
 }
-TARGET = {"L1": 0.95, "L2": 0.85, "L3": 1.0, "L4": 0.75, "L5": 1.0, "L6": 0.90}
+TARGET = {"L1": 0.95, "L2": 0.85, "L3": 1.0, "L4": 0.75, "L5": 1.0, "L6": 0.90, "L7": 1.0}
 Progress = Callable[[str, int, int], None]
 
 
@@ -407,6 +408,54 @@ def eval_l6(model: str, version: str | None, limit: int | None, progress: Progre
     }
 
 
+def eval_l7(model: str, version: str | None, limit: int | None, progress: Progress) -> dict[str, Any]:
+    from app.llm.jobs.claim import memo_from_input
+
+    cases = D.l7_cases()[:limit] if limit else D.l7_cases()
+    keys = (
+        "verdict_line",
+        "sections",
+        "passages",
+        "passages_real",
+        "objections_from_data",
+        "reasons_correct",
+        "grounding",
+    )
+    rows, fails = [], []
+    for i, c in enumerate(cases):
+        progress(c["id"], i, len(cases))
+        t = time.perf_counter()
+        r = memo_from_input(c["input"], model=model, version=version, use_cache=False)
+        ch = r["checks"]
+        rows.append(
+            {
+                "id": c["id"],
+                "ok": bool(ch["all_ok"]),
+                "first_draft_ok": bool(ch["all_ok"]) and not r["reprompted"],
+                "words": r["word_count"],
+                "latency_s": round(time.perf_counter() - t, 2),
+                **{k: bool(ch[k]) for k in keys},
+            }
+        )
+        if not ch["all_ok"]:
+            fails.append({"id": c["id"], "failed": [k for k in keys if not ch[k]], "output": r["text"]})
+    n = len(rows) or 1
+    passed = round(sum(r["ok"] for r in rows) / n, 4)
+    return {
+        "main_value": passed,
+        "summary": {
+            "memo_checks_passed": passed,
+            "first_draft_passed": round(sum(r["first_draft_ok"] for r in rows) / n, 4),
+            **{k: round(sum(r[k] for r in rows) / n, 4) for k in keys},
+            "median_words": statistics.median([r["words"] for r in rows]) if rows else 0,
+            "memos": len(rows),
+        },
+        "per_category": {},
+        "failures": fails,
+        "cases": rows,
+    }
+
+
 EVALS: dict[str, Callable[..., dict[str, Any]]] = {
     "L1": eval_l1,
     "L2": eval_l2,
@@ -414,8 +463,17 @@ EVALS: dict[str, Callable[..., dict[str, Any]]] = {
     "L4": eval_l4,
     "L5": eval_l5,
     "L6": eval_l6,
+    "L7": eval_l7,
 }
-PROMPT_JOB = {"L1": "parser", "L2": "remarks", "L3": "query", "L4": "investigate", "L5": "reports", "L6": "ask"}
+PROMPT_JOB = {
+    "L1": "parser",
+    "L2": "remarks",
+    "L3": "query",
+    "L4": "investigate",
+    "L5": "reports",
+    "L6": "ask",
+    "L7": "claim",
+}
 
 
 def run_job(

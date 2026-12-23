@@ -31,4 +31,6 @@ warranty:
   speed_tolerance_kn: 0.5
   fuel_tolerance_pct: 5
   good_weather_max_beaufort: 4
+  good_weather_max_wave_height_m: 1.25
+  good_weather_min_continuous_hours: 24
 ```

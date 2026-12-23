@@ -14,6 +14,7 @@ import {
 import { ArrowDownUp, ChevronRight, Download } from "lucide-react";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { DraftQueryButton } from "@/components/DraftQuery";
+import { WeatherCheckButton } from "@/components/WeatherCheck";
 import { cx, Notice, PageHeader, Skeleton, StatusChip } from "@/components/ui";
 import { API, get, type Finding, type Report } from "@/lib/api";
 import { LABEL_TEXT, nf, pct } from "@/lib/format";
@@ -238,11 +239,10 @@ function Expanded({ r, findings }: { r: Report; findings: Finding[] }) {
             ))}
           </ul>
         )}
-        {findings.some((f) => f.severity === "error" || f.rule_id === "V-006") && (
-          <div className="mt-3">
-            <DraftQueryButton reportId={r.report_id} />
-          </div>
-        )}
+        <div className="mt-3 flex flex-wrap gap-2">
+          {findings.some((f) => f.severity === "error" || f.rule_id === "V-006") && <DraftQueryButton reportId={r.report_id} />}
+          {r.lat != null && r.lon != null && <WeatherCheckButton reportId={r.report_id} />}
+        </div>
       </div>
       <div>
         <h3 className="mb-1 font-semibold">Master’s remark</h3>

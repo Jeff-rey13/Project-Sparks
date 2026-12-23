@@ -31,6 +31,7 @@ IN_SCOPE = re.compile(
     r"weather|beaufort|\bbf\b|storm|remark|engine|data|error|warning|report|rob|bunker|charter|warrant|claim|"
     r"perform|cost|\bdays?\b|anomal|drift|slow|port|route|laden|ballast|draft|rpm|load|mape|model|sop|glossary|"
     r"clause|document|query|excess|expected|noon|month|week|summar|trend|sea|wind|swell|why|how much|"
+    r"\bais\b|wave|\bcurrents\b|(ocean|sea|tidal) current|forecast|tide|belt|kattegat|skagerrak|baltic|north sea|channel|strait|harbou?r|"
     r"\d{4}-\d{2}-\d{2}|june|july|august|september|october|november",
     re.IGNORECASE,
 )

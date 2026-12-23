@@ -17,7 +17,7 @@ jobs:
           python-version: "3.12"
       - run: uv sync --frozen
       - run: uv run ruff check app tests
-      - run: uv run mypy app/llm app/analysis app/standards
+      - run: uv run mypy app/llm app/analysis app/standards app/realdata
       - run: uv run pytest --cov=app/pipeline --cov=app/analysis --cov-report=term-missing
 
   web:

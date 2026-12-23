@@ -1,0 +1,150 @@
+{
+ "run_id": "20261223-104747-L7-qwen3_4b-instruct-v1",
+ "timestamp": "2026-12-23T10:47:47",
+ "job": "L7",
+ "model": "qwen3:4b-instruct",
+ "prompt_version": "v1",
+ "main_metric": "memo_checks_passed",
+ "target": 1.0,
+ "passed": false,
+ "duration_s": 51.9,
+ "limit": null,
+ "main_value": 0.875,
+ "summary": {
+  "memo_checks_passed": 0.875,
+  "first_draft_passed": 0.75,
+  "verdict_line": 1.0,
+  "sections": 1.0,
+  "passages": 1.0,
+  "passages_real": 0.875,
+  "objections_from_data": 1.0,
+  "reasons_correct": 1.0,
+  "grounding": 1.0,
+  "median_words": 118.0,
+  "memos": 8
+ },
+ "per_category": {},
+ "failures": [
+  {
+   "id": "L7-below-not-robust",
+   "failed": [
+    "passages_real"
+   ],
+   "output": "Verdict: possible speed claim against SHIP-T: 1 of 1 assessed passages falls below the warranty, 0.9 hours lost in total.\n\nEvidence  \nPassage 3: good-weather speed is 12.9 kn, below the threshold of 13.0 kn (Clause 29.1). This falls below the warranty.  \n\nPassages not assessed: none.  \n\nOwners' likely objections  \n- Passage 1: The verdict changes with the second-opinion weather or the current-corrected speed.  \n\nUncertainty  \n- Weather is model data (ERA5, DWD EWAM), not observations at the ship.  \n- Ordered slow steaming cannot be seen in AIS; the charterers' orders are needed.  \n- Straits are rough boxes; official traffic separation scheme limits are not applied."
+  }
+ ],
+ "cases": [
+  {
+   "id": "L7-all-meet",
+   "ok": true,
+   "first_draft_ok": true,
+   "words": 116,
+   "latency_s": 5.37,
+   "verdict_line": true,
+   "sections": true,
+   "passages": true,
+   "passages_real": true,
+   "objections_from_data": true,
+   "reasons_correct": true,
+   "grounding": true
+  },
+  {
+   "id": "L7-one-below",
+   "ok": true,
+   "first_draft_ok": false,
+   "words": 112,
+   "latency_s": 10.04,
+   "verdict_line": true,
+   "sections": true,
+   "passages": true,
+   "passages_real": true,
+   "objections_from_data": true,
+   "reasons_correct": true,
+   "grounding": true
+  },
+  {
+   "id": "L7-below-not-robust",
+   "ok": false,
+   "first_draft_ok": false,
+   "words": 103,
+   "latency_s": 9.51,
+   "verdict_line": true,
+   "sections": true,
+   "passages": true,
+   "passages_real": false,
+   "objections_from_data": true,
+   "reasons_correct": true,
+   "grounding": true
+  },
+  {
+   "id": "L7-all-slow",
+   "ok": true,
+   "first_draft_ok": true,
+   "words": 120,
+   "latency_s": 5.18,
+   "verdict_line": true,
+   "sections": true,
+   "passages": true,
+   "passages_real": true,
+   "objections_from_data": true,
+   "reasons_correct": true,
+   "grounding": true
+  },
+  {
+   "id": "L7-mixed",
+   "ok": true,
+   "first_draft_ok": true,
+   "words": 157,
+   "latency_s": 6.18,
+   "verdict_line": true,
+   "sections": true,
+   "passages": true,
+   "passages_real": true,
+   "objections_from_data": true,
+   "reasons_correct": true,
+   "grounding": true
+  },
+  {
+   "id": "L7-single-day-strict",
+   "ok": true,
+   "first_draft_ok": true,
+   "words": 151,
+   "latency_s": 5.96,
+   "verdict_line": true,
+   "sections": true,
+   "passages": true,
+   "passages_real": true,
+   "objections_from_data": true,
+   "reasons_correct": true,
+   "grounding": true
+  },
+  {
+   "id": "L7-nothing-assessable",
+   "ok": true,
+   "first_draft_ok": true,
+   "words": 98,
+   "latency_s": 4.43,
+   "verdict_line": true,
+   "sections": true,
+   "passages": true,
+   "passages_real": true,
+   "objections_from_data": true,
+   "reasons_correct": true,
+   "grounding": true
+  },
+  {
+   "id": "L7-two-below",
+   "ok": true,
+   "first_draft_ok": true,
+   "words": 130,
+   "latency_s": 5.27,
+   "verdict_line": true,
+   "sections": true,
+   "passages": true,
+   "passages_real": true,
+   "objections_from_data": true,
+   "reasons_correct": true,
+   "grounding": true
+  }
+ ]
+}

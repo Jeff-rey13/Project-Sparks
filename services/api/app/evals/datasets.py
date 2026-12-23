@@ -273,3 +273,60 @@ def l6_cases() -> list[dict[str, Any]]:
     add("documents", "What is ROB?", ["search_docs"], doc=True)
     add("documents", "How quickly must the master reply to a query from the office?", ["search_docs"], doc=True)
     return q
+
+
+# ---------------------------------------------------------------- L7 claim memo (D28)
+
+
+def _l7_row(n: int, status: str, speed: float | None = None, **kw: Any) -> dict[str, Any]:
+    from app.realdata.facts import ASSESSED, VERDICT_TEXT
+
+    gw = kw.get("days", 2 if speed else 0)
+    row: dict[str, Any] = {
+        "passage": n,
+        "median_speed_kn": kw.get("median", speed if speed else 8.4),
+        "verdict": VERDICT_TEXT[status],
+        "good_weather_days": gw,
+        "good_weather_days_if_straits_break_a_day": kw.get("strict_days", gw),
+        "good_weather_speed_kn": speed,
+        "speed_through_water_kn": kw.get("stw", speed),
+        "good_weather_speed_second_opinion_weather_kn": kw.get("second", speed),
+        "time_lost_h": kw.get("lost"),
+    }
+    if status in ASSESSED:
+        row["verdict_holds_under_all_checks"] = kw.get("robust", True)
+    return row
+
+
+def l7_cases() -> list[dict[str, Any]]:
+    """Synthetic Clause 29 results covering each kind of verdict and objection; no AIS data needed."""
+    from app.realdata import clause
+    from app.realdata.facts import claim_input_from
+
+    r = _l7_row
+    scenarios: dict[str, list[dict[str, Any]]] = {
+        "all-meet": [r(1, "meets_warranty", 14.2), r(2, "meets_warranty", 13.8), r(3, "not_assessable_no_gw_day")],
+        "one-below": [r(1, "meets_warranty", 14.1), r(2, "below_warranty", 12.6, lost=3.4)],
+        "below-not-robust": [r(1, "below_warranty", 12.9, lost=0.9, robust=False, stw=13.2)],
+        "all-slow": [r(1, "not_assessable_slow_steaming"), r(2, "not_assessable_slow_steaming", median=9.1)],
+        "mixed": [
+            r(1, "meets_warranty", 13.6, robust=False, second=12.95),
+            r(2, "not_assessable_slow_steaming"),
+            r(3, "not_assessable_no_gw_day"),
+            r(4, "meets_warranty", 15.0),
+        ],
+        "single-day-strict": [
+            r(1, "below_warranty", 12.4, lost=5.2, days=1, strict_days=0),
+            r(2, "meets_warranty", 14.0),
+        ],
+        "nothing-assessable": [r(1, "not_assessable_no_gw_day"), r(2, "not_assessable_no_gw_day")],
+        "two-below": [
+            r(1, "below_warranty", 12.7, lost=2.1),
+            r(2, "below_warranty", 12.2, lost=6.8),
+            r(3, "not_assessable_slow_steaming"),
+        ],
+    }
+    return [
+        {"id": f"L7-{name}", "input": claim_input_from("SHIP-T", clause.terms(), rows)}
+        for name, rows in scenarios.items()
+    ]

@@ -7,6 +7,7 @@ with Pydantic before a tool runs.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Callable
 from typing import Any
 
@@ -14,6 +15,7 @@ import pandas as pd
 from pydantic import BaseModel, Field, ValidationError
 
 from app import db
+from app.realdata import facts, sea
 
 OPERATIONAL = {"engine", "drifting", "slow_steaming"}
 
@@ -91,6 +93,33 @@ class SearchArgs(BaseModel):
 class NeighbourArgs(BaseModel):
     date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
     window: int = Field(default=2, ge=1, le=5)
+
+
+SHIP_CODE = r"^SHIP-[A-Z]$"
+
+
+class RealShipArg(BaseModel):
+    ship: str = Field(pattern=SHIP_CODE)
+
+
+class RealPassageArgs(BaseModel):
+    ship: str = Field(pattern=SHIP_CODE)
+    passage: int = Field(ge=1, le=99)
+
+
+class WhatIfArgs(BaseModel):
+    ship: str = Field(pattern=SHIP_CODE)
+    max_beaufort: int | None = Field(default=None, ge=0, le=12)
+    max_wave_m: float | None = Field(default=None, gt=0, le=10)
+    warranted_kn: float | None = Field(default=None, gt=0, le=40)
+    straits_break_a_day: bool = False
+
+
+class SeaArgs(BaseModel):
+    place: str | None = Field(default=None, min_length=2, max_length=80)
+    lat: float | None = Field(default=None, ge=-90, le=90)
+    lon: float | None = Field(default=None, ge=-180, le=180)
+    day: str | None = Field(default=None, pattern=r"^\d{4}-\d{2}-\d{2}$")
 
 
 # ---------------------------------------------------------------- implementations
@@ -369,6 +398,21 @@ def search_docs(query: str) -> dict[str, Any]:
     return {"passages": search(query, k=3)}
 
 
+def check_report_weather(date: str) -> dict[str, Any]:
+    """Check one noon report's Beaufort and wave height against model weather at its position."""
+    df = _q(
+        "SELECT report_date, lat, lon, beaufort, wave_height_m FROM noon_reports "
+        "WHERE report_date = ? AND lat IS NOT NULL AND lon IS NOT NULL ORDER BY report_id LIMIT 1",
+        [date],
+    )
+    if df.empty:
+        return {"error": f"No noon report with a position on {date}."}
+    r = df.iloc[0]
+    bf = None if pd.isna(r["beaufort"]) else int(r["beaufort"])
+    hs = _r(r["wave_height_m"], 2)
+    return sea.check_reported_weather(float(r["lat"]), float(r["lon"]), _date(r["report_date"]), bf, hs)
+
+
 # ---------------------------------------------------------------- registry
 
 Tool = tuple[Callable[..., dict[str, Any]], type[BaseModel], str, str]
@@ -451,6 +495,47 @@ REGISTRY: dict[str, Tool] = {
         "Speed, fuel, weather and excess % for the days around a date.",
         "Looking at neighbouring days",
     ),
+    "check_report_weather": (
+        check_report_weather,
+        DayArg,
+        "Compare the Beaufort force and wave height in the noon report of one date (YYYY-MM-DD) "
+        "with model weather at the reported position, and say whether it changes the good-weather count.",
+        "Checking the reported weather",
+    ),
+    "get_real_ships": (
+        facts.real_ships,
+        NoArgs,
+        "The real ships tracked by AIS (codes SHIP-A, SHIP-C, ...): role, passages, good-weather days "
+        "and Clause 29 results.",
+        "Listing the real ships",
+    ),
+    "get_real_ship_assessment": (
+        facts.real_ship_assessment,
+        RealShipArg,
+        "Clause 29 result for every passage of one real ship: good-weather speed, verdict, time lost "
+        "and whether the verdict holds under all checks.",
+        "Checking the real ship",
+    ),
+    "explain_real_passage": (
+        facts.explain_real_passage,
+        RealPassageArgs,
+        "Why one passage of a real ship got its verdict: hours by reason and each good-weather day.",
+        "Explaining the passage",
+    ),
+    "what_if_real": (
+        facts.what_if_real,
+        WhatIfArgs,
+        "Rerun the Clause 29 assessment of a real ship with other terms (max Beaufort, max wave height, "
+        "warranted speed, or straits breaking a day) and show which verdicts change.",
+        "Rerunning with other terms",
+    ),
+    "sea_conditions": (
+        sea.sea_conditions,
+        SeaArgs,
+        "Wind, Beaufort force, wave height and current at a sea area, port or position: now and the "
+        "next 24 hours, or a past day (YYYY-MM-DD). Model data, not for navigation.",
+        "Checking sea conditions",
+    ),
 }
 
 ASK_TOOLS = [k for k in REGISTRY if k != "neighbouring_days"]
@@ -485,6 +570,9 @@ def run(name: str, args: dict[str, Any] | None) -> dict[str, Any]:
     clean = {k: v for k, v in (args or {}).items() if v not in (None, "", [])}
     if "voyage_id" in clean and isinstance(clean["voyage_id"], str):
         clean["voyage_id"] = _norm_voyage(clean["voyage_id"])
+    if isinstance(clean.get("ship"), str):
+        m = re.search(r"(?:SHIP)?[\s_-]*([A-Z])\s*$", clean["ship"].strip().upper())
+        clean["ship"] = f"SHIP-{m.group(1)}" if m else clean["ship"]
     if "voyage_ids" in clean:
         clean["voyage_ids"] = [_norm_voyage(v) for v in clean["voyage_ids"]]
     try:
@@ -498,7 +586,5 @@ def run(name: str, args: dict[str, Any] | None) -> dict[str, Any]:
 
 
 def _norm_voyage(v: str) -> str:
-    import re
-
     m = re.search(r"(\d+)", v)
     return f"V{int(m.group(1)):02d}" if m else v

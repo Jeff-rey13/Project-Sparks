@@ -6,6 +6,7 @@ import { useAsk } from "@/app/providers";
 import { get, type Finding, type Report } from "@/lib/api";
 import { LABEL_TEXT, longDate, nf, pct } from "@/lib/format";
 import { DraftQueryButton } from "./DraftQuery";
+import { WeatherCheckButton } from "./WeatherCheck";
 import { Button, Notice, Panel, Skeleton, StatusChip } from "./ui";
 
 export function DayPanel({ reportId, onClose }: { reportId: number; onClose: () => void }) {
@@ -80,6 +81,7 @@ export function DayPanel({ reportId, onClose }: { reportId: number; onClose: () 
                 <MessageSquareText size={14} aria-hidden /> Ask about this day
               </Button>
               {r.findings.some((f) => f.severity === "error" || f.rule_id === "V-006") && <DraftQueryButton reportId={r.report_id} />}
+              {r.lat != null && r.lon != null && <WeatherCheckButton reportId={r.report_id} />}
             </div>
           </div>
         </div>

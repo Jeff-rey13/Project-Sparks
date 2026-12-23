@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useQuery } from "@tanstack/react-query";
-import { BookOpen, Database, FlaskConical, Gauge, Inbox, LayoutDashboard, Leaf, MessageSquareText, Rows3 } from "lucide-react";
+import { BookOpen, Database, FlaskConical, Gauge, Inbox, LayoutDashboard, Leaf, MessageSquareText, Rows3, Ship as ShipIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -18,6 +18,7 @@ const NAV = [
   { href: "/performance", label: "Performance", Icon: Gauge },
   { href: "/emissions", label: "Emissions", Icon: Leaf },
   { href: "/assistant", label: "Assistant", Icon: MessageSquareText },
+  { href: "/real", label: "Real ships", Icon: ShipIcon },
   { href: "/evals", label: "Evals", Icon: FlaskConical },
   { href: "/data", label: "Data", Icon: Database },
   { href: "/about", label: "About", Icon: BookOpen },

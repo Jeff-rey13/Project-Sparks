@@ -85,7 +85,7 @@ Every question turned into something I had to learn properly. This is roughly th
 | How do I know a change made it better and not worse? | Versioned YAML prompts in `services/api/app/llm/prompts/`, an evaluation set per job built from the generator's ground truth, and a regression gate: `make eval` fails if a job drops more than 5 points below `app/evals/baseline.json`. I also compared two models and two prompt versions (results below). |
 | Who stays in charge? | A person. Nothing is sent automatically, uncertain fields are flagged, and the known gaps are written down in `docs/LIMITATIONS.md`. |
 | Does any of this hold up on real ships? | Real AIS from the Danish Maritime Authority, cleaned into hourly tracks and passages (`services/api/app/realdata/`), with Open-Meteo wind, waves and currents along each track, a check that the AIS clocks really are UTC, and the Clause 29 good-weather speed assessment. Every verdict is tested against a second weather model and against speed through the water. |
-| How do I know the real-ship classification is right? | A sample of 193 hours labelled from evidence the classifier never reads: the navigational status each ship broadcast, its raw positions, the coastline, and observations from Danish Meteorological Institute weather stations. The classifier is scored against those labels (`make ais-label`). |
+| How do I know the real-ship classification is right? |  sample of 193 hours that I labelled by hand from evidence the classifier never reads: the navigational status each ship broadcast, its raw positions, the coastline, and observations from Danish Meteorological Institute weather stations. The classifier is scored against those labels (`make ais-label`). |
 | How does the industry describe this data? | The SVD V2 mapping, SVD uploads and SVD XML export. |
 | How do I make it readable for someone who isn't me? | A Next.js dashboard with a voyage strip, performance and emissions views, and an About page that walks through the whole story. The look is frosted glass over a slow teal sea, and it took a few rounds to get right: the panels had to be frosted heavily enough that the numbers stay sharp, and the chart lines had to be near-white, because teal lines on teal glass disappear. |
 | How do I keep it from breaking? | pytest, Vitest and Playwright tests (the browser tests get their own database and port so they never touch my working copy), ruff and mypy, GitHub Actions CI, Docker Compose, and the reasoning behind each choice in `docs/DECISIONS.md` and `docs/ASSUMPTIONS.md`. |
@@ -107,7 +107,7 @@ Each LLM job has its own evaluation set, scored by `make eval JOB=all` with `qwe
 
 | Job | Cases | Main metric | Target | Result | Notes |
 |---|---|---|---|---|---|
-| L1 Email parser | 60 | numeric field accuracy | at least 95% | 99.6%, met | regex baseline: 25.2%; 0 source-span failures; positions and dates 100% |
+| L1 Email parser | 60 | numeric field accuracy | at least 95% | 99.6%, met | regex written for telex only: 100% on telex, 25.2% across all four styles; 0 source-span failures; positions and dates 100% |
 | L2 Remarks interpreter | 100 | macro F1 | at least 0.85 | 0.956, met | exact label match 96%; hours within 1 h: 79% |
 | L3 Query drafter | 20 | findings covered | 100% | 100%, met | 0 grounding violations |
 | L4 Anomaly investigator | 15 | top-1 cause accuracy | at least 75% | 100%, met | model alone: 73.3%; evidence rules added (see below); 2 grounding violations flagged |
